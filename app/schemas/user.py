@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel, EmailStr
 
 from app.models.user import UserRole
@@ -33,15 +35,18 @@ class TokenPayload(BaseModel):
 
 
 class UserResponse(BaseModel):
-    id: int
+    id: UUID
     full_name: str
     email: EmailStr
     role: UserRole
     is_active: bool
     is_verified: bool
 
-    model_config = {"from_attributes": True}
+    model_config = {
+        "from_attributes": True
+    }
 
 
 class UserUpdate(BaseModel):
+    full_name: str
     full_name: str
