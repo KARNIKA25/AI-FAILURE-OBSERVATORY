@@ -42,11 +42,9 @@ class UserResponse(BaseModel):
     is_active: bool
     is_verified: bool
 
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = {"from_attributes": True}
 
 
 class UserUpdate(BaseModel):
     full_name: str
-    full_name: str
+    email: EmailStr
